@@ -4,8 +4,8 @@
 Script dat OpenFOAM-RANS-oplossingen (luchtstroming rond een wielrenner) efficiënt inleest en per simulatie standaardoutput genereert: tabellen (frontaal oppervlak, CdA) en afbeeldingen (stroming, druk op het oppervlak). Eerst voor eigen gebruik; later mogelijk voor anderen. Werk volgens `plan-van-aanpak.md` in de hoofddirectory; bouw alleen fase 1 zoals daar afgebakend.
 
 ## Data-afspraken
-- **Data-eigenaar:** de gebruiker. Toestemming geldt uitsluitend voor de in het plan aangewezen mappen: de voorbeeldcase `Run_Tandem_027` en de referentievisualisaties in `ParaviewVis` (beide onder `C:\Users\wouterterra\OneDrive - Delft University of Technology\Projects\Agentic Engineering\`). Inspecteer geen overige (OneDrive-)mappen.
-- **Agent mag lezen:** die twee aangewezen mappen. Niet: `.env`, `data/private/`, logs of andere mogelijk gevoelige bestanden. Voer geen code uit uit bronmappen en wijzig daar niets.
+- **Data-eigenaar:** de gebruiker. Toestemming geldt uitsluitend voor de in het plan aangewezen bronnen: de voorbeeldcase `Run_Tandem_027`, de referentievisualisaties in `ParaviewVis` (beide onder `C:\Users\wouterterra\OneDrive - Delft University of Technology\Projects\Agentic Engineering\`) en het voorbeeldoutputrapport `C:\Users\wouterterra\OneDrive - Delft University of Technology\Other\NablaFlow\GCM_TT\GCM_TT_f40993.pdf` (concurrent; alleen als inspiratie voor de gewenste output). Inspecteer geen overige (OneDrive-)mappen en open de zipbestanden naast het voorbeeldrapport niet.
+- **Agent mag lezen:** de drie aangewezen bronnen hierboven. Niet: `.env`, `data/private/`, logs, zipbestanden naast het voorbeeldrapport of andere mogelijk gevoelige bestanden. Voer geen code uit uit bronmappen en wijzig daar niets.
 - **Gevoeligheid:** geen persoonsgegevens; delen van data met anderen gebeurt buiten Git om, via harddisk.
 - **Testdata:** grote simulatiebestanden blijven buiten Git in `data/private/`; in `data/example/` staan alleen kleine fictieve voorbeelden. `.gitignore` is geen toegangsbeveiliging.
 

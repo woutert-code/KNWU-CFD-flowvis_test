@@ -12,9 +12,9 @@ RANS-simulaties (OpenFOAM) van de luchtstroming rond een wielrenner worden nu ha
 - **Niet in fase 1:** drukvisualisatie op het geometrieoppervlak, meerdere slices, batchverwerking over alle simulaties, gebruik door anderen.
 
 ## Bronnen en data-afspraken
-- **Beschikbaar:** OpenFOAM-documentatie online; voorbeeldcase `Run_Tandem_027` (gerichte toegang gegeven); eerdere ParaView-visualisaties als referentie in `...\Agentic Engineering\ParaviewVis\`.
+- **Beschikbaar:** OpenFOAM-documentatie online; voorbeeldcase `Run_Tandem_027` (gerichte toegang gegeven); eerdere ParaView-visualisaties als referentie in `...\Agentic Engineering\ParaviewVis\`; voorbeeldoutputrapport van een concurrent in `...\Other\NablaFlow\GCM_TT\GCM_TT_f40993.pdf`, als inspiratie voor de gewenste output.
 - **Toestemming:** gebruiker (data-eigenaar): simulatiedata zonder persoonsgegevens; delen met anderen alleen via harddisk.
-- **Agent mag lezen:** de twee aangewezen mappen hierboven. Niet: `.env`, `data/private/`, overige OneDrive-mappen.
+- **Agent mag lezen:** de drie aangewezen bronnen hierboven. Niet: `.env`, `data/private/`, overige OneDrive-mappen, de zipbestanden naast het voorbeeldrapport.
 - **Testdata:** grote simulatiebestanden blijven buiten Git in `data/private/`; in `data/example/` alleen kleine fictieve voorbeelden (voorstel).
 
 ## Repository

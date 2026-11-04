@@ -9,8 +9,11 @@ opdracht en `AGENTS.md` voor de werkafspraken.
 ## Gebruik
 
 ```bash
-python src/main.py --case "<pad naar OpenFOAM-case>"
+python src/main.py
 ```
+
+Het script vraagt dan om het pad naar de OpenFOAM-case. Wil je dat rechtstreeks
+opgeven: `python src/main.py --case "<pad naar OpenFOAM-case>"`.
 
 De resultaten (tabel en afbeeldingen) komen standaard in de map `output-custom`
 binnen de case; met `--output` kun je een andere map opgeven.

@@ -48,7 +48,8 @@ HEADER = """FoamFile
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", required=True, help="pad naar de OpenFOAM-case")
+    parser.add_argument("--case", default=None,
+                        help="pad naar de OpenFOAM-case; zonder dit argument vraagt het script om het pad")
     parser.add_argument("--output", default=None, help="uitvoermap (standaard: output-custom binnen de case)")
     parser.add_argument("--patches", default="pilot,stoker", help="komma-gescheiden geometriepatches")
     parser.add_argument("--uinf", type=float, default=None, help="aanloopsnelheid [m/s]; standaard uit system/Variables")
@@ -60,17 +61,27 @@ def parse_args(argv=None):
     return parser.parse_args(argv)
 
 
+def ask_case():
+    """Vraag interactief om de map van de OpenFOAM-case tot een geldig pad."""
+    while True:
+        raw = input("Pad naar de OpenFOAM-case (map met constant/, system/ en tijdmap): ")
+        case = Path(raw.strip().strip('"').strip("'"))
+        if (case / "constant" / "polyMesh").is_dir():
+            return case
+        print(f"  Onbekend pad of geen polyMesh gevonden in: {case}")
+
+
 def main(argv=None):
     args = parse_args(argv)
     repo_root = Path(__file__).resolve().parent.parent
     logger = setup_logging(repo_root / "logs")
     reader = TimedReader(logger)
     started = time.perf_counter()
-    logger.info("[main] start flowvis voor case %s", args.case)
 
-    case = check_path(args.case)
+    case = check_path(args.case) if args.case else check_path(ask_case())
     if not (case / "constant" / "polyMesh").is_dir():
         raise SystemExit(f"geen polyMesh gevonden in {case}")
+    logger.info("[main] start flowvis voor case %s", case)
     out_dir = Path(args.output) if args.output else case / "output-custom"
     out_dir.mkdir(parents=True, exist_ok=True)
     case_name = case.name

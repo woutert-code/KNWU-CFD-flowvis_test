@@ -1,0 +1,16 @@
+# Gevoelige en grote data
+.env
+data/private/
+logs/runtime/
+logs/test/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Uitvoer die opnieuw gegenereerd kan worden
+output/
+*.png
+!docs/**/*.png

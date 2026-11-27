@@ -20,10 +20,10 @@ aangemaakt, met daarin:
 
 1. Installeer **Python 3.11+** (bij de standaardinstallatie op Windows is
    tkinter inbegrepen, ook in de Microsoft Store-versie).
-2. Installeer de overige packages:
+2. Installeer de packages uit `requirements.txt`:
 
    ```bash
-   python -m pip install numpy matplotlib pillow
+   python -m pip install -r requirements.txt
    ```
 
 3. Dubbelklik **`start.bat`** in de repo-root (werkt vanaf elke locatie) en
